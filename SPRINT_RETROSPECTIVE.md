@@ -7,8 +7,6 @@ instead of being added again every time recent searches are rendered.
 
 ## Retrospective
 
-- **What went well:** I kept the change focused on the repeated event-listener
-  registration and reused the existing delegated-click behavior.
-- **What I will improve next week:** I will add a regression test for recent
-  search clicks so repeated searches cannot accidentally trigger duplicate
-  actions.
+- **What went well:** I focused on fixing the repeated event-listener issue while keeping the existing delegated-click functionality.
+
+**What I plan to improve next week:** I will add a test to make sure recent search clicks work correctly and don't trigger the same action more than once when searches are repeated.
