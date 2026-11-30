@@ -9,7 +9,7 @@
     --clr-surface: #12121a;
     --clr-surface2: #1c1c28;
     --clr-border: #2a2a3a;
-    --clr-accent: #e63946;
+    --clr-accent: #008577;
     --clr-accent2: #f4a261;
     --clr-gold: #ffd166;
     --clr-text: #f0eff4;
@@ -26,7 +26,7 @@
     --radius-pill: 999px;
 
     --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
-    --shadow-hover: 0 12px 40px rgba(230, 57, 70, 0.25);
+    --shadow-hover: 0 12px 40px rgba(0, 133, 119, 0.25);
     --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
     --header-h: 72px;
@@ -457,13 +457,13 @@ select {
 .btn-primary {
     background: var(--clr-accent);
     color: #fff;
-    box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 133, 119, 0.4);
 }
 
 .btn-primary:hover {
-    background: #ff4757;
+    background: #00796b;
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(230, 57, 70, 0.5);
+    box-shadow: 0 8px 28px rgba(0, 133, 119, 0.5);
 }
 
 .btn-ghost {
@@ -997,7 +997,7 @@ select {
 .search-input:focus {
     outline: none;
     border-color: var(--clr-accent);
-    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+    box-shadow: 0 0 0 3px rgba(0, 133, 119, 0.15);
 }
 
 .search-btn {
