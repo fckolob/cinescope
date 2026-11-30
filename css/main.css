@@ -345,7 +345,9 @@ select {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top,
+    background:
+        linear-gradient(90deg, rgba(10, 10, 15, 0.68) 0%, rgba(10, 10, 15, 0.18) 72%, transparent 100%),
+        linear-gradient(to top,
             rgba(10, 10, 15, 0.98) 0%,
             rgba(10, 10, 15, 0.7) 40%,
             rgba(10, 10, 15, 0.2) 70%,
@@ -362,12 +364,28 @@ select {
 }
 
 .hero-eyebrow {
-    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 133, 119, 0.45);
+    border-radius: var(--radius-pill);
+    background: rgba(0, 133, 119, 0.14);
+    font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--clr-accent);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.hero-eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--clr-accent);
+    box-shadow: 0 0 10px rgba(0, 133, 119, 0.8);
 }
 
 .hero-title {
