@@ -170,16 +170,16 @@ function renderRecentSearches() {
     recentEl.innerHTML = recent.map((term) =>
         `<button class="recent-chip" data-term="${term.replace(/"/g, '&quot;')}">${term}</button>`
     ).join('');
-
-    recentEl.addEventListener('click', (e) => {
-        const chip = e.target.closest('.recent-chip');
-        if (chip) {
-            const term = chip.dataset.term;
-            searchInput.value = term;
-            doSearch(term);
-        }
-    });
 }
+
+recentEl?.addEventListener('click', (e) => {
+    const chip = e.target.closest('.recent-chip');
+    if (chip) {
+        const term = chip.dataset.term;
+        searchInput.value = term;
+        doSearch(term);
+    }
+});
 
 // Header scroll
 window.addEventListener('scroll', () => {
