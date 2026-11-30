@@ -145,7 +145,13 @@ searchInput?.addEventListener('keydown', (e) => {
 searchInput?.addEventListener('input', () => {
     clearTimeout(debounceTimer);
     const q = searchInput.value.trim();
-    if (q.length < 2) return;
+    if (q.length < 2) {
+        searchGrid.innerHTML = '';
+        resultsHeader?.setAttribute('hidden', '');
+        noResults?.setAttribute('hidden', '');
+        searchEmpty?.removeAttribute('hidden');
+        return;
+    }
     debounceTimer = setTimeout(() => doSearch(q), 500);
 });
 
