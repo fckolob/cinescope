@@ -76,6 +76,7 @@ export async function getMovieDetails(movieId) {
     return fetchJSON(
         tmdb(`/movie/${movieId}`, {
             append_to_response: 'credits,videos,keywords,similar',
+            include_video_language: 'en,es-MX,es-ES,es,pt-BR,pt,fr,de,it,ja,ko,hi,zh,null',
         })
     );
 }
