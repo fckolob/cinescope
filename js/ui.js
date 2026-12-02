@@ -452,18 +452,25 @@ export function getTrailersByLanguage(videos = []) {
  * Combines TMDB detailed data + OMDb supplemental ratings + TMDB watch providers.
  */
 export async function openMovieModal(movieId) {
-  // Show loading state
-  openModal(`<div style="padding:80px;text-align:center;color:var(--clr-muted)">Loading…</div>`);
+  // Defer loading indicator briefly so cached opens feel instant with zero flicker
+  let resolved = false;
+  const loaderTimer = setTimeout(() => {
+    if (!resolved) {
+      openModal(`<div style="padding:80px;text-align:center;color:var(--clr-muted)">Loading…</div>`);
+    }
+  }, 80);
 
   try {
-    // Parallel fetch: TMDB details + Watch Providers
+    // Parallel fetch: TMDB details + Watch Providers (cached via TTL)
     const [movie, providersData] = await Promise.all([
       getMovieDetails(movieId),
       getWatchProviders(movieId).catch(() => null),
     ]);
 
-    // OMDb supplemental ratings (using imdb_id from TMDB details)
+    // OMDb supplemental ratings (using imdb_id from TMDB details, cached via TTL)
     const omdb = movie.imdb_id ? await getOmdbRatings(movie.imdb_id).catch(() => null) : null;
+    resolved = true;
+    clearTimeout(loaderTimer);
 
     let activeRegion = getUserRegion();
     const watchProvidersHtml = buildWatchProvidersHtml(providersData, activeRegion);
@@ -767,6 +774,8 @@ ${overview ? `\n📝 ${overview}\n` : ''}
     });
 
   } catch (err) {
+    resolved = true;
+    clearTimeout(loaderTimer);
     openModal(`<div style="padding:80px;text-align:center;color:#ff4757">
       Failed to load film details.<br/><small>${err.message}</small>
     </div>`);
