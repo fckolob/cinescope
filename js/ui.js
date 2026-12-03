@@ -627,11 +627,11 @@ export async function openMovieModal(movieId) {
         const hl = encodeURIComponent(trailerObj.hl || trailerObj.lang);
         iframeContainer.innerHTML = `
           <iframe
-            src="https://www.youtube-nocookie.com/embed/${trailerObj.key}?autoplay=1&rel=0&modestbranding=1&hl=${hl}"
+            src="https://www.youtube.com/embed/${trailerObj.key}?autoplay=1&rel=0&playsinline=1&hl=${hl}"
             title="${safeTitle}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
-            loading="lazy"
           ></iframe>
         `;
       };
